@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Useless Button</title>
+<style>
+  body {
+    background-image: url('https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA3L2pvYjE4NzItYmFja2dyb3VuZC1jaGEtMDE0Yi5qcGc.jpg');
+    background-size: contain;
+    color: #eee;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  #useless-btn {
+    background: #ff0000;
+    border: none;
+    padding: 25px 50px;
+    font-size: 2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    color: #000;
+    box-shadow: 0 0 15px #0772ff;
+    transition: transform 0.2s ease;
+  }
+  #useless-btn:active {
+    transform: scale(0.95);
+  }
+  #output {
+    margin-top: 30px;
+    font-size: 1.5rem;
+    max-width: 400px;
+    text-align: center;
+    min-height: 80px;
+    color: #ffffff;
+  }
+  #output img {
+    max-width: 300px;
+    border-radius: 10px;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<button id="useless-btn">Touch me!</button>
+<div id="output"></div>
+
+<script>
+  // Animal Meme Images (ADD MORE LINKS HERE)
+  const animalMemes = [
+    "https://plus.unsplash.com/premium_photo-1661962655543-b88aafe382e9?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?q=80&w=717&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1556997685-309989c1aa82?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1607317146126-64b09b69eb4e?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1515536765-9b2a70c4b333?q=80&w=736&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1453227588063-bb302b62f50b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://plus.unsplash.com/premium_photo-1661888521670-7dc228bcd78b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1625637870692-ddd9cd870757?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1505628346881-b72b27e84530?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+  ];
+
+  const facts = [
+    "Honey never spoils. Archaeologists found edible honey in ancient tombs.",
+    "Cows have best friends and get stressed when separated.",
+    "A day on Venus is longer than its year.",
+    "Slugs have four noses.",
+    "You can’t sneeze with your eyes open.",
+    "Sea otters hold hands while sleeping so they don't drift apart.",
+    "Bananas are berries, but strawberries aren’t.",
+    "Some turtles can breathe through their butts.",
+    "Wombat poop is cube-shaped.",
+    "Octopuses have three hearts but still can’t find true love.",
+    "Sharks existed before trees.",
+    "Your stomach gets a new lining every 3-4 days.",
+    "Pineapples take about 2 years to grow.",
+    "Ants never sleep.",
+    "You share 60% of your DNA with bananas.",
+    "Cats can’t taste sweetness.",
+    "A shrimp's heart is in its head.",
+    "The inventor of the Pringles can is buried in one.",
+    "Koalas have fingerprints almost identical to humans.",
+    "There's a species of jellyfish that's immortal."
+  ];
+
+  const sillyTexts = [
+    "You clicked a useless button. Congrats!",
+    "That was totally worth it, right?",
+    "Imagine if buttons could talk... yours says 'Nope.'",
+    "Button says: 'Do it again!'",
+    "You’ve unleashed the power of uselessness.",
+    "Click more to summon the button overlord.",
+    "The button judges your life choices.",
+    "You’ve summoned the spirit of procrastination.",
+    "One small click for man, one giant leap for uselessness.",
+    "Achievement unlocked: Master of Pointless Clicking.",
+    "Your click has been sent to NASA for analysis.",
+    "Breaking news: Button clicked, world remains unchanged.",
+    "That click just generated exactly zero results.",
+    "You win… nothing!",
+    "Button says: 'Please stop, I’m tired.'",
+    "That click was more pointless than a square circle.",
+    "You’ve just wasted a calorie.",
+    "A click a day keeps productivity away.",
+    "Congratulations, you’re now President of Clicking Things.",
+    "Wow… such click. Much useless."
+  ];
+
+  // Click sounds array
+  const clickSounds = [
+    "https://www.soundjay.com/buttons/sounds/button-3.mp3",
+    "https://www.soundjay.com/buttons/sounds/button-09.mp3",
+    "https://www.soundjay.com/buttons/sounds/button-10.mp3"
+  ];
+
+  const btn = document.getElementById('useless-btn');
+  const output = document.getElementById('output');
+
+  btn.addEventListener('click', () => {
+    // Play a random click sound
+    const randomSound = clickSounds[Math.floor(Math.random() * clickSounds.length)];
+    const audio = new Audio(randomSound);
+    audio.volume = 1.0;
+    audio.play();
+
+    const choice = Math.floor(Math.random() * 3);
+
+    if (choice === 0) {
+      // Show animal meme
+      const imgUrl = animalMemes[Math.floor(Math.random() * animalMemes.length)];
+      output.innerHTML = `<div>🐾 Here's your random animal meme!</div><img src="${imgUrl}" alt="Animal Meme">`;
+    } else if (choice === 1) {
+      // Show fact
+      const fact = facts[Math.floor(Math.random() * facts.length)];
+      output.textContent = "💡 Fact: " + fact;
+    } else {
+      // Show silly text
+      const text = sillyTexts[Math.floor(Math.random() * sillyTexts.length)];
+      output.textContent = text;
+    }
+  });
+</script>
+
+</body>
+</html>
